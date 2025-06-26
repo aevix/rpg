@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://cb2xc3asvd7ho" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c6lf7tuypebb0" path="res://art/sprites/characters/player.png" id="2_qhqgy"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 6.0
+height = 14.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
 atlas = ExtResource("2_qhqgy")
 region = Rect2(0, 384, 48, 48)
@@ -413,22 +417,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
-radius = 6.0
-height = 14.0
-
 [node name="CharacterBody2D" type="CharacterBody2D"]
 y_sort_enabled = true
+collision_layer = 3
 script = ExtResource("1_g2els")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-y_sort_enabled = true
-position = Vector2(-1, -16)
-sprite_frames = SubResource("SpriteFrames_apa73")
-animation = &"front_idle"
-frame = 4
-frame_progress = 0.5914
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+sprite_frames = SubResource("SpriteFrames_apa73")
+animation = &"front_idle"
+frame = 4
+frame_progress = 0.5914
+offset = Vector2(0, -15)

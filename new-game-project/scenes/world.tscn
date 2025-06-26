@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=4 uid="uid://cffa75mcufljg"]
+[gd_scene load_steps=14 format=4 uid="uid://cffa75mcufljg"]
 
 [ext_resource type="PackedScene" uid="uid://cukasai2m0bq1" path="res://scenes/player.tscn" id="1_k0juu"]
 [ext_resource type="Texture2D" uid="uid://bge0cp0g61xgy" path="res://art/sprites/tilesets/plains.png" id="2_71j4m"]
 [ext_resource type="Texture2D" uid="uid://nensxd6f4fma" path="res://art/sprites/tilesets/grass.png" id="3_qfnet"]
 [ext_resource type="Texture2D" uid="uid://c0ij2yqm08h7m" path="res://art/sprites/objects/objects.png" id="4_i7141"]
+[ext_resource type="PackedScene" uid="uid://2uon3t470cou" path="res://scenes/Enemy.tscn" id="5_71j4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o8fc1"]
 texture = ExtResource("4_i7141")
@@ -332,7 +333,7 @@ texture = ExtResource("2_71j4m")
 2:4/0 = 0
 2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -4.95478, 8, 0.0990963, 2.72513, 0.495479, -3.02242, 0.891862, -8, 0.495479, -8, -5.15298, 1.43689, -4.06292)
 3:4/0 = 0
-3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.22061, -2.57649, 6.58986, 8, 4.60795, 8, -0.247739, -0.495479, -8, -2.2792, -8, -6.44122, 0.644122, -4.75659)
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.36021, 0.743218, -4.95478, 3.61699, -0.693669, 6.78806, 8, 2.32875, 8, -0.545026, -0.495479, -8, -0.792766)
 4:4/0 = 0
 5:4/0 = 0
 0:5/0 = 0
@@ -418,3 +419,6 @@ y_sort_enabled = true
 position = Vector2(325, -39)
 tile_map_data = PackedByteArray("AADv/wYAAAABAAQAAADv/wcAAAABAAUAAADv/wgAAAABAAYAAADw/wYAAAACAAQAAADw/wcAAAACAAUAAADw/wgAAAACAAYAAADx/wYAAAACAAQAAADx/wcAAAACAAUAAADx/wgAAAACAAYAAADy/wYAAAACAAQAAADy/wcAAAACAAUAAADy/wgAAAACAAYAAADz/wYAAAACAAQAAADz/wcAAAACAAUAAADz/wgAAAACAAYAAAD0/wYAAAACAAQAAAD0/wcAAAACAAUAAAD0/wgAAAACAAYAAAD1/wYAAAACAAQAAAD1/wcAAAACAAUAAAD1/wgAAAACAAYAAAD2/wYAAAACAAQAAAD2/wcAAAACAAUAAAD2/wgAAAACAAYAAAD3/wYAAAACAAQAAAD3/wcAAAACAAUAAAD3/wgAAAACAAYAAAD4/wYAAAACAAQAAAD4/wcAAAACAAUAAAD4/wgAAAACAAYAAAD5/wYAAAACAAQAAAD5/wcAAAACAAUAAAD5/wgAAAACAAYAAAD6/wYAAAADAAQAAAD6/wcAAAADAAUAAAD6/wgAAAADAAYAAAABAA4AAAAAAAQAAAABAA8AAAAAAAUAAAABABAAAAAAAAYAAAD1/xEAAAAAAAQAAAD1/xIAAAAAAAUAAAD1/xMAAAAAAAYAAAD3/xYAAAABAAcAAAD4/xYAAAACAAcAAAD5/xYAAAADAAcAAADx/w4AAAABAAQAAADx/w8AAAABAAUAAADx/xAAAAABAAYAAADy/w4AAAACAAQAAADy/w8AAAACAAUAAADy/xAAAAACAAYAAADz/w4AAAACAAQAAADz/w8AAAACAAUAAADz/xAAAAACAAYAAAD0/w4AAAACAAQAAAD0/w8AAAACAAUAAAD0/xAAAAACAAYAAAD1/w4AAAACAAQAAAD1/w8AAAACAAUAAAD1/xAAAAACAAYAAAD2/w4AAAADAAQAAAD2/w8AAAADAAUAAAD2/xAAAAADAAYAAAA=")
 tile_set = SubResource("TileSet_jhx03")
+
+[node name="Enemy" parent="." instance=ExtResource("5_71j4m")]
+position = Vector2(130, 168)
