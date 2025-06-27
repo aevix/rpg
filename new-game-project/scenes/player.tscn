@@ -1,7 +1,9 @@
-[gd_scene load_steps=56 format=3 uid="uid://cukasai2m0bq1"]
+[gd_scene load_steps=57 format=3 uid="uid://cukasai2m0bq1"]
 
 [ext_resource type="Script" uid="uid://cb2xc3asvd7ho" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c6lf7tuypebb0" path="res://art/sprites/characters/player.png" id="2_qhqgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
 radius = 6.0
@@ -422,6 +424,12 @@ y_sort_enabled = true
 collision_layer = 3
 script = ExtResource("1_g2els")
 
+[node name="player_hitbox" type="Area2D" parent="."]
+position = Vector2(0, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hitbox"]
+shape = SubResource("CircleShape2D_g2els")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_g2els")
@@ -433,3 +441,14 @@ animation = &"front_idle"
 frame = 4
 frame_progress = 0.5914
 offset = Vector2(0, -15)
+
+[node name="attack_cooldown" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="deal_attack_timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="body_entered" from="player_hitbox" to="." method="_on_player_hitbox_body_entered"]
+[connection signal="body_exited" from="player_hitbox" to="." method="_on_player_hitbox_body_exited"]
+[connection signal="timeout" from="attack_cooldown" to="." method="_on_attack_cooldown_timeout"]
+[connection signal="timeout" from="deal_attack_timer" to="." method="_on_deal_attack_timer_timeout"]
