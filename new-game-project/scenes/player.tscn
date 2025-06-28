@@ -4,7 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c6lf7tuypebb0" path="res://art/sprites/characters/player.png" id="2_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://cxegfcsnyurrq" path="res://scenes/health_bar.tscn" id="3_qhqgy"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qhqgy"]
+b = Vector2(0, 11)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
 radius = 6.0
@@ -429,7 +430,7 @@ script = ExtResource("1_g2els")
 position = Vector2(0, -3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player_hitbox"]
-shape = SubResource("CircleShape2D_g2els")
+shape = SubResource("SegmentShape2D_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
@@ -437,10 +438,10 @@ shape = SubResource("CapsuleShape2D_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
+position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_apa73")
-animation = &"front_idle"
-frame = 4
-frame_progress = 0.5914
+animation = &"front_attack"
+frame_progress = 0.538119
 offset = Vector2(0, -15)
 
 [node name="attack_cooldown" type="Timer" parent="."]

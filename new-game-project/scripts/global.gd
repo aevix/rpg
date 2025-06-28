@@ -14,6 +14,7 @@ var player_start_posy = 128
 var game_first_load_in = true
 var player_health = 300
 var player_max_health = player_health
+var player_damage = 10
 
 
 func finish_change_scenes():

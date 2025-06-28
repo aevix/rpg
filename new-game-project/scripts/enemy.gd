@@ -6,9 +6,12 @@ var player = null
 var health = 100
 var player_inattack_range = false
 var can_take_damage = true
+var damage = 10
 
 func _physics_process(delta: float) -> void:
-	deal_with_damage()
+	deal_damage_to_player()
+	if health == 0:
+		self.queue_free()
 	if player_chase == true:
 		position += (player.position -  position)/SPEED
 		$AnimatedSprite2D.play('walk')
@@ -41,17 +44,14 @@ func _on_enemy_hitbox_body_entered(body: Node2D) -> void:
 func _on_enemy_hitbox_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		player_inattack_range = false
-		
-func deal_with_damage():
-	if player_inattack_range and Global.player_current_attack:
+		#
+func deal_damage_to_player():
+	if player_inattack_range:
 		if can_take_damage:
 			$take_damage_cooldown.start()
 			can_take_damage = false
 			
-			health -= 20
-			print("slime health: " + str(health))
-			if health <= 0:
-				self.queue_free()
+			Global.player_health -= damage
 
 
 func _on_take_damage_cooldown_timeout() -> void:
