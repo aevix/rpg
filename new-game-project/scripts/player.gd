@@ -36,7 +36,6 @@ func _physics_process(delta):
 		
 
 func player_movement(delta):
-	print(health)
 	if health <= 0:
 		play_animation(5)
 	elif Input.is_action_pressed("ui_right") and health > 0:
