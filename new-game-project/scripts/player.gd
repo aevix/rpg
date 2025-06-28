@@ -30,31 +30,34 @@ func _physics_process(delta):
 	player_movement(delta)
 	attack()
 	if health <= 0:
-		player_alive = false
 		health = 0
-		print('player has been killed!')
-		self.queue_free()
+		if player_alive == false:
+			print('player is dead!')
+		
 
 func player_movement(delta):
-	if Input.is_action_pressed("ui_right"):
+	print(health)
+	if health <= 0:
+		play_animation(5)
+	elif Input.is_action_pressed("ui_right") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(11,0)
 		current_dir = 'right'
 		play_animation(1)
 		velocity.x = SPEED
 		velocity.y = 0
-	elif Input.is_action_pressed("ui_left"):
+	elif Input.is_action_pressed("ui_left") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(-11,0)
 		current_dir = 'left'
 		play_animation(2)
 		velocity.x = -SPEED
 		velocity.y = 0
-	elif Input.is_action_pressed("ui_down"):
+	elif Input.is_action_pressed("ui_down") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,11)
 		current_dir = 'down'
 		play_animation(3)
 		velocity.x = 0
 		velocity.y = SPEED
-	elif Input.is_action_pressed("ui_up"):
+	elif Input.is_action_pressed("ui_up") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,-11)
 		current_dir = 'up'
 		play_animation(4)
@@ -64,12 +67,16 @@ func player_movement(delta):
 		play_animation(0)
 		velocity.x = 0
 		velocity.y = 0
-	move_and_slide()
+	if health > 0:
+		move_and_slide()
 
 func play_animation(movement):
 	var dir = current_dir
-	var anim = $AnimatedSprite2D
-	if dir == "right":
+	var anim = get_node('AnimatedSprite2D')
+	if movement == 5:
+		anim.play("death")
+		player_alive = false
+	elif dir == "right":
 		anim.flip_h = false
 		if movement == 1:
 			anim.play("side_walk")
@@ -141,3 +148,7 @@ func _on_deal_attack_timer_timeout() -> void:
 	$deal_attack_timer.stop()
 	attack_in_progress = false
 	
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	get_tree().paused = true

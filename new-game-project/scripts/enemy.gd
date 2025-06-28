@@ -8,6 +8,8 @@ var player_inattack_range = false
 var can_take_damage = true
 var damage = 10
 
+var player_alive = true
+
 func _physics_process(delta: float) -> void:
 	deal_damage_to_player()
 	if health == 0:
