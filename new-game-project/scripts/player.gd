@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 var enemy_in_range = false
 var enemy_attack_cooldown = true
-var health = 300
+var health = Global.player_health
+var player_damage = Global.player_damage
 var player_alive = true
 
 var attack_in_progress = false
@@ -11,11 +12,23 @@ const SPEED = 100
 var current_dir = 'down'
 func _ready():
 	$AnimatedSprite2D.play("front_idle")
+	# This gets the node named ground(you may need to change it if you named your tilemap layer 
+	#differently) and its number of used tiles length and width i.e. (l,w)
+	var tilemap_rect = get_parent().get_node("Ground").get_used_rect()
+	# this gets the size of each tile map to help with the math later
+	var tilemap_cell_size = get_parent().get_node("Ground").tile_set.tile_size
+	#if you align the ground map to (0,0) to start then camera left and top limit will always be 0
+	$Camera2D.limit_left = 0
+	$Camera2D.limit_top = 0
+	#tilemap_rect.size returns how many tiles used width or height and you multiply by size of 
+	#tiles to get last pixle horizontal or vertical distance
+	$Camera2D.limit_right = tilemap_rect.size[0] * tilemap_cell_size.x 
+	$Camera2D.limit_bottom = tilemap_rect.size[1] * tilemap_cell_size.y
 
 func _physics_process(delta):
+	health = Global.player_health
 	player_movement(delta)
 	attack()
-	enemy_attack()
 	if health <= 0:
 		player_alive = false
 		health = 0
@@ -24,21 +37,25 @@ func _physics_process(delta):
 
 func player_movement(delta):
 	if Input.is_action_pressed("ui_right"):
+		$player_hitbox/CollisionShape2D.shape.b = Vector2(11,0)
 		current_dir = 'right'
 		play_animation(1)
 		velocity.x = SPEED
 		velocity.y = 0
 	elif Input.is_action_pressed("ui_left"):
+		$player_hitbox/CollisionShape2D.shape.b = Vector2(-11,0)
 		current_dir = 'left'
 		play_animation(2)
 		velocity.x = -SPEED
 		velocity.y = 0
 	elif Input.is_action_pressed("ui_down"):
+		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,11)
 		current_dir = 'down'
 		play_animation(3)
 		velocity.x = 0
 		velocity.y = SPEED
 	elif Input.is_action_pressed("ui_up"):
+		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,-11)
 		current_dir = 'up'
 		play_animation(4)
 		velocity.x = 0
@@ -86,22 +103,11 @@ func player():
 
 func _on_player_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method('enemy'):
-		print('player took damage')
 		enemy_in_range = true
-
 
 func _on_player_hitbox_body_exited(body: Node2D) -> void:
 	if body.has_method('enemy'):
 		enemy_in_range = false
-		
-
-func enemy_attack():
-	if enemy_attack_cooldown and enemy_in_range:
-		health -= 20
-		enemy_attack_cooldown = false
-		$attack_cooldown.start()
-		print(health)
-
 
 func _on_attack_cooldown_timeout() -> void:
 	enemy_attack_cooldown = true
@@ -109,8 +115,11 @@ func _on_attack_cooldown_timeout() -> void:
 func attack():
 	var dir = current_dir
 	if Input.is_action_just_pressed("attack"):
-		Global.player_current_attack = true
 		attack_in_progress = true
+		if enemy_in_range:
+			var enemy_health = get_parent().get_node("Enemy").health  
+			enemy_health -= player_damage
+			get_parent().get_node("Enemy").health = enemy_health
 		if dir == "right":
 			$AnimatedSprite2D.flip_h = false
 			$AnimatedSprite2D.play('side_attack')
@@ -125,10 +134,10 @@ func attack():
 		if dir == "up":
 			$AnimatedSprite2D.play('back_attack')
 			$deal_attack_timer.start()
+			$player_hitbox/CollisionShape2D.shape.b = Vector2(0,-11)
 
 
 func _on_deal_attack_timer_timeout() -> void:
 	$deal_attack_timer.stop()
-	Global.player_current_attack = false
 	attack_in_progress = false
 	
