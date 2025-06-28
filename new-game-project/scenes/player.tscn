@@ -1,7 +1,8 @@
-[gd_scene load_steps=57 format=3 uid="uid://cukasai2m0bq1"]
+[gd_scene load_steps=58 format=3 uid="uid://cukasai2m0bq1"]
 
 [ext_resource type="Script" uid="uid://cb2xc3asvd7ho" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c6lf7tuypebb0" path="res://art/sprites/characters/player.png" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://cxegfcsnyurrq" path="res://scenes/health_bar.tscn" id="3_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 
@@ -447,6 +448,21 @@ wait_time = 0.5
 
 [node name="deal_attack_timer" type="Timer" parent="."]
 wait_time = 0.5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+limit_left = 0
+limit_top = 1
+limit_right = 1469
+limit_bottom = 591
+limit_smoothed = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="health" parent="." instance=ExtResource("3_qhqgy")]
+position = Vector2(-9, -24)
+scale = Vector2(0.1, 0.1)
 
 [connection signal="body_entered" from="player_hitbox" to="." method="_on_player_hitbox_body_entered"]
 [connection signal="body_exited" from="player_hitbox" to="." method="_on_player_hitbox_body_exited"]

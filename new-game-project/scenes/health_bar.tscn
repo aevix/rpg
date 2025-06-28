@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxegfcsnyurrq"]
+
+[ext_resource type="Script" uid="uid://bgjm10lpry2vv" path="res://scripts/health_bar.gd" id="1_1bvlm"]
+
+[sub_resource type="Theme" id="Theme_y3kqx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6opq1"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tujlf"]
+bg_color = Color(0.200442, 0.720905, 1.92523e-07, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="health" type="Node2D"]
+script = ExtResource("1_1bvlm")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_right = 192.0
+offset_bottom = 27.0
+theme = SubResource("Theme_y3kqx")
+theme_override_styles/background = SubResource("StyleBoxFlat_6opq1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tujlf")
+value = 50.0
+show_percentage = false

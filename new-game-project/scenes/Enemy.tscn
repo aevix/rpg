@@ -1,7 +1,8 @@
-[gd_scene load_steps=22 format=3 uid="uid://2uon3t470cou"]
+[gd_scene load_steps=23 format=3 uid="uid://2uon3t470cou"]
 
 [ext_resource type="Texture2D" uid="uid://bak4olpptgpnd" path="res://art/sprites/characters/slime.png" id="1_3gvst"]
 [ext_resource type="Script" uid="uid://ubomdn5h0fqo" path="res://scripts/enemy.gd" id="1_55jtl"]
+[ext_resource type="PackedScene" uid="uid://cxegfcsnyurrq" path="res://scenes/health_bar.tscn" id="3_mpr68"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_55jtl"]
 atlas = ExtResource("1_3gvst")
@@ -162,6 +163,10 @@ shape = SubResource("CircleShape2D_mpr68")
 
 [node name="take_damage_cooldown" type="Timer" parent="."]
 wait_time = 0.5
+
+[node name="health" parent="." instance=ExtResource("3_mpr68")]
+position = Vector2(-9, -15)
+scale = Vector2(0.1, 0.1)
 
 [connection signal="body_entered" from="Player_detection_area" to="." method="_on_player_detection_area_body_entered"]
 [connection signal="body_exited" from="Player_detection_area" to="." method="_on_player_detection_area_body_exited"]
