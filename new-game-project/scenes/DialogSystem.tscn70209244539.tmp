@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="uid://r30ipicbkxxi"]
+
+[ext_resource type="Script" uid="uid://cwjemh1x340tx" path="res://scripts/dialog_script.gd" id="1_jbrhi"]
+[ext_resource type="Texture2D" uid="uid://ckungcp1n68uk" path="res://art/icon.svg" id="2_th4p3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oxu2u"]
+font_size = 15
+font_color = Color(1, 0.656514, 0.995782, 1)
+
+[node name="DialogSystem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 410.0
+offset_right = 291.0
+offset_bottom = 468.0
+scale = Vector2(3.97615, 3.97615)
+script = ExtResource("1_jbrhi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 3.0
+offset_top = 410.0
+offset_right = 291.0
+offset_bottom = 468.0
+scale = Vector2(3.97615, 3.97615)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 45.27
+offset_top = 12.8265
+offset_right = 504.27
+offset_bottom = 109.826
+scale = Vector2(0.527432, 0.527432)
+theme_override_font_sizes/bold_italics_font_size = 1
+theme_override_font_sizes/normal_font_size = 16
+fit_content = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 76.0
+offset_bottom = 23.0
+scale = Vector2(0.559953, 0.559953)
+label_settings = SubResource("LabelSettings_oxu2u")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 0.2515
+offset_top = 11.8205
+offset_right = 40.2515
+offset_bottom = 51.8205
+texture = ExtResource("2_th4p3")
+expand_mode = 2
+
+[node name="options" type="Node" parent="CanvasLayer/Panel"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer/Panel/options"]
+visible = false
+
+[node name="option1" type="Button" parent="CanvasLayer/Panel/options/CanvasLayer"]
+offset_left = 506.0
+offset_top = 596.0
+offset_right = 623.0
+offset_bottom = 627.0
+text = "Yes I will help!"
+
+[node name="option2" type="Button" parent="CanvasLayer/Panel/options/CanvasLayer"]
+offset_left = 651.0
+offset_top = 597.0
+offset_right = 691.0
+offset_bottom = 628.0
+text = "Nah"
+
+[connection signal="button_down" from="CanvasLayer/Panel/options/CanvasLayer/option1" to="." method="_on_option_1_button_down"]
+[connection signal="button_down" from="CanvasLayer/Panel/options/CanvasLayer/option2" to="." method="_on_option_2_button_down"]
