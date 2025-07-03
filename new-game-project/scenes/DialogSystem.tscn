@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://r30ipicbkxxi"]
+[gd_scene load_steps=7 format=3 uid="uid://blygt5wywhdy5"]
 
 [ext_resource type="Script" uid="uid://cwjemh1x340tx" path="res://scripts/dialog_script.gd" id="1_jbrhi"]
 [ext_resource type="Texture2D" uid="uid://ckungcp1n68uk" path="res://art/icon.svg" id="2_th4p3"]
@@ -93,7 +93,6 @@ scale = Vector2(53.2686, 1.27387)
 theme = SubResource("Theme_jbrhi")
 theme_override_styles/background = SubResource("StyleBoxFlat_th4p3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_78wru")
-step = 0.1
 value = 100.0
 show_percentage = false
 
