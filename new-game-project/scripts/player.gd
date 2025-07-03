@@ -28,7 +28,8 @@ func _ready():
 func _physics_process(delta):
 	health = Global.player_health
 	player_movement(delta)
-	attack()
+	if not attack_in_progress:
+		attack()
 	if health <= 0:
 		health = 0
 		if player_alive == false:
@@ -140,7 +141,6 @@ func attack():
 		if dir == "up":
 			$AnimatedSprite2D.play('back_attack')
 			$deal_attack_timer.start()
-			$player_hitbox/CollisionShape2D.shape.b = Vector2(0,-11)
 
 
 func _on_deal_attack_timer_timeout() -> void:

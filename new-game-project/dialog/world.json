@@ -1,0 +1,21 @@
+{
+    "Char": "Rosaura",
+    "Text": "Hello P! My shoes were stolen by the evil clown puppet, could you help me get it back from him?",
+    "Options": true,
+    "Next": [
+        "Dialog_op_2",
+        "Dialog_op_3"
+    ],
+    "Dialog_op_2": {
+        "Char": "Rosaura",
+        "Text": "You are so wonderful and I am very grateful!",
+        "Options": false,
+        "Next": null
+    },
+    "Dialog_op_3": {
+        "Char": "Rosaura",
+        "Text": "I thought you were my friend!",
+        "Options": false,
+        "Next": null
+    }
+}
