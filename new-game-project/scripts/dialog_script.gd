@@ -11,11 +11,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if timer_started:
-		#var tween = create_tween()
-		#tween.tween_property($CanvasLayer/Panel/options/CanvasLayer/ProgressBar, "value", $CanvasLayer/Panel/options/CanvasLayer/OptionTimer.time_left, 0.125)
+	if timer_started and $CanvasLayer/Panel/options/CanvasLayer.visible:
 		%ProgressBar.value = snapped(%OptionTimer.time_left,0.01) * 10
-		print(%ProgressBar.value)
 	if Input.is_action_just_pressed("interact") and not $CanvasLayer/Panel/options/CanvasLayer.visible:
 		process_dialog()
 			
@@ -70,4 +67,7 @@ func _on_option_2_button_down() -> void:
 
 func _on_option_timer_timeout() -> void:
 	%OptionTimer.stop()
+	choice = 1
+	$CanvasLayer/Panel/options/CanvasLayer.visible = false
 	timer_started = false
+	process_dialog()
