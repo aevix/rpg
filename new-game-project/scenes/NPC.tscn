@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://bnpjit8ap8w22"]
 
-[ext_resource type="Script" path="res://scripts/npc.gd" id="1_6xvi5"]
+[ext_resource type="Script" uid="uid://qv6cowihqlsf" path="res://scripts/npc.gd" id="1_6xvi5"]
 [ext_resource type="Texture2D" uid="uid://c6lf7tuypebb0" path="res://art/sprites/characters/player.png" id="1_mhefn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6xvi5"]

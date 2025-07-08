@@ -1,12 +1,15 @@
-[gd_scene load_steps=17 format=4 uid="uid://cffa75mcufljg"]
+[gd_scene load_steps=20 format=4 uid="uid://cffa75mcufljg"]
 
 [ext_resource type="PackedScene" uid="uid://cukasai2m0bq1" path="res://scenes/player.tscn" id="1_k0juu"]
 [ext_resource type="Script" uid="uid://du4x1vfshxxw" path="res://scripts/world.gd" id="1_qfnet"]
+[ext_resource type="Script" uid="uid://b00knqaqktp27" path="res://scripts/show_menu.gd" id="2_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://bge0cp0g61xgy" path="res://art/sprites/tilesets/plains.png" id="2_71j4m"]
 [ext_resource type="Texture2D" uid="uid://nensxd6f4fma" path="res://art/sprites/tilesets/grass.png" id="3_qfnet"]
 [ext_resource type="PackedScene" uid="uid://bnpjit8ap8w22" path="res://scenes/NPC.tscn" id="4_4mrxx"]
 [ext_resource type="Texture2D" uid="uid://c0ij2yqm08h7m" path="res://art/sprites/objects/objects.png" id="4_i7141"]
 [ext_resource type="PackedScene" uid="uid://2uon3t470cou" path="res://scenes/Enemy.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://but7riby784hw" path="res://scenes/menu.tscn" id="8_4mrxx"]
+[ext_resource type="AudioStream" uid="uid://bi1hamxo665wj" path="res://sounds/Windsound.ogg" id="10_w7kh3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ule47"]
 texture = ExtResource("4_i7141")
@@ -405,6 +408,17 @@ size = Vector2(42, 40)
 y_sort_enabled = true
 script = ExtResource("1_qfnet")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("2_7r4gi")
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Menu"
+
+[node name="Menu" parent="." instance=ExtResource("8_4mrxx")]
+visible = false
+
 [node name="Player" parent="." instance=ExtResource("1_k0juu")]
 position = Vector2(248, 128)
 
@@ -443,5 +457,15 @@ polygon = PackedVector2Array(0, 0, 24, 0, 1152, 0, 1152, 48, 1208, 48, 1208, 112
 position = Vector2(-29, 540)
 shape = SubResource("RectangleShape2D_71j4m")
 
+[node name="WindSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_w7kh3")
+volume_db = -0.001
+autoplay = true
+
+[node name="WindSoundTimer" type="Timer" parent="."]
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
 [connection signal="body_entered" from="CliffsideScene" to="." method="_on_cliffside_scene_body_entered"]
 [connection signal="body_exited" from="CliffsideScene" to="." method="_on_cliffside_scene_body_exited"]
+[connection signal="finished" from="WindSound" to="." method="_on_wind_sound_finished"]
+[connection signal="timeout" from="WindSoundTimer" to="." method="_on_wind_sound_timer_timeout"]

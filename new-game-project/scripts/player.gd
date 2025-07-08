@@ -5,7 +5,10 @@ var enemy_attack_cooldown = true
 var health = Global.player_health
 var player_damage = Global.player_damage
 var player_alive = true
-
+@onready var foot_steps: AudioStreamPlayer2D = $FootSteps
+var sound_playing = false
+@onready var sword_swing: AudioStreamPlayer2D = $SwordSwing
+var sword_sound = false
 var attack_in_progress = false
 
 const SPEED = 100
@@ -27,7 +30,8 @@ func _ready():
 
 func _physics_process(delta):
 	health = Global.player_health
-	player_movement(delta)
+	if not attack_in_progress:
+		player_movement(delta)
 	if not attack_in_progress:
 		attack()
 	if health <= 0:
@@ -42,24 +46,36 @@ func player_movement(delta):
 	elif Input.is_action_pressed("ui_right") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(11,0)
 		current_dir = 'right'
+		if not sound_playing:
+			sound_playing = true
+			foot_steps.play()
 		play_animation(1)
 		velocity.x = SPEED
 		velocity.y = 0
 	elif Input.is_action_pressed("ui_left") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(-11,0)
 		current_dir = 'left'
+		if not sound_playing:
+			sound_playing = true
+			foot_steps.play()
 		play_animation(2)
 		velocity.x = -SPEED
 		velocity.y = 0
 	elif Input.is_action_pressed("ui_down") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,11)
 		current_dir = 'down'
+		if not sound_playing:
+			sound_playing = true
+			foot_steps.play()
 		play_animation(3)
 		velocity.x = 0
 		velocity.y = SPEED
 	elif Input.is_action_pressed("ui_up") and health > 0:
 		$player_hitbox/CollisionShape2D.shape.b = Vector2(0,-11)
 		current_dir = 'up'
+		if not sound_playing:
+			sound_playing = true
+			foot_steps.play()
 		play_animation(4)
 		velocity.x = 0
 		velocity.y = -SPEED
@@ -128,17 +144,29 @@ func attack():
 			enemy_health -= player_damage
 			get_parent().get_node("Enemy").health = enemy_health
 		if dir == "right":
+			if sword_sound == false:
+				sword_sound = true
+				sword_swing.play()
 			$AnimatedSprite2D.flip_h = false
 			$AnimatedSprite2D.play('side_attack')
 			$deal_attack_timer.start()
 		if dir == "left":
+			if sword_sound == false:
+				sword_sound = true
+				sword_swing.play()
 			$AnimatedSprite2D.flip_h = true
 			$AnimatedSprite2D.play('side_attack')
 			$deal_attack_timer.start()
 		if dir == "down":
+			if sword_sound == false:
+				sword_sound = true
+				sword_swing.play()
 			$AnimatedSprite2D.play('front_attack')
 			$deal_attack_timer.start()
 		if dir == "up":
+			if sword_sound == false:
+				sword_sound = true
+				sword_swing.play()
 			$AnimatedSprite2D.play('back_attack')
 			$deal_attack_timer.start()
 
@@ -151,3 +179,11 @@ func _on_deal_attack_timer_timeout() -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	get_tree().paused = true
+
+
+func _on_foot_steps_finished() -> void:
+	sound_playing = false
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	sword_sound = false
