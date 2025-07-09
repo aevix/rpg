@@ -10,6 +10,7 @@ var sound_playing = false
 @onready var sword_swing: AudioStreamPlayer2D = $SwordSwing
 var sword_sound = false
 var attack_in_progress = false
+@export var inv: Inv
 
 const SPEED = 100
 var current_dir = 'down'
