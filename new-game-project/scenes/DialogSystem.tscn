@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://blygt5wywhdy5"]
+[gd_scene load_steps=8 format=3 uid="uid://blygt5wywhdy5"]
 
 [ext_resource type="Script" uid="uid://cwjemh1x340tx" path="res://scripts/dialog_script.gd" id="1_jbrhi"]
+[ext_resource type="FontFile" uid="uid://cpnyu0c45v7vu" path="res://art/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="2_78wru"]
 [ext_resource type="Texture2D" uid="uid://ckungcp1n68uk" path="res://art/icon.svg" id="2_th4p3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oxu2u"]
@@ -40,8 +41,8 @@ offset_top = 12.8265
 offset_right = 504.27
 offset_bottom = 109.826
 scale = Vector2(0.527432, 0.527432)
-theme_override_font_sizes/bold_italics_font_size = 1
-theme_override_font_sizes/normal_font_size = 16
+theme_override_fonts/normal_font = ExtResource("2_78wru")
+theme_override_font_sizes/normal_font_size = 24
 fit_content = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel"]
@@ -50,6 +51,8 @@ offset_left = 4.0
 offset_right = 76.0
 offset_bottom = 23.0
 scale = Vector2(0.559953, 0.559953)
+theme_override_fonts/font = ExtResource("2_78wru")
+theme_override_font_sizes/font_size = 16
 label_settings = SubResource("LabelSettings_oxu2u")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel"]
@@ -71,6 +74,8 @@ offset_left = 506.0
 offset_top = 596.0
 offset_right = 623.0
 offset_bottom = 627.0
+theme_override_fonts/font = ExtResource("2_78wru")
+theme_override_font_sizes/font_size = 16
 text = "Yes I will help!"
 
 [node name="option2" type="Button" parent="CanvasLayer/Panel/options/CanvasLayer"]
@@ -78,6 +83,8 @@ offset_left = 651.0
 offset_top = 597.0
 offset_right = 691.0
 offset_bottom = 628.0
+theme_override_fonts/font = ExtResource("2_78wru")
+theme_override_font_sizes/font_size = 16
 text = "Nah"
 
 [node name="OptionTimer" type="Timer" parent="CanvasLayer/Panel/options/CanvasLayer"]

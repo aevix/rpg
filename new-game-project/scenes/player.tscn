@@ -444,7 +444,7 @@ shape = SubResource("CapsuleShape2D_g2els")
 y_sort_enabled = true
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_apa73")
-animation = &"side_attack"
+animation = &"side_walk"
 offset = Vector2(0, -15)
 
 [node name="attack_cooldown" type="Timer" parent="."]
