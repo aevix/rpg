@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://cffa75mcufljg"]
+[gd_scene load_steps=23 format=4 uid="uid://cffa75mcufljg"]
 
 [ext_resource type="PackedScene" uid="uid://cukasai2m0bq1" path="res://scenes/player.tscn" id="1_k0juu"]
 [ext_resource type="Script" uid="uid://du4x1vfshxxw" path="res://scripts/world.gd" id="1_qfnet"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://2uon3t470cou" path="res://scenes/Enemy.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://but7riby784hw" path="res://scenes/menu.tscn" id="8_4mrxx"]
 [ext_resource type="AudioStream" uid="uid://bi1hamxo665wj" path="res://sounds/Windsound.ogg" id="10_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://bxi3ch6jdtsa" path="res://scenes/chest.tscn" id="13_jhx03"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ule47"]
 texture = ExtResource("4_i7141")
@@ -473,6 +474,12 @@ volume_db = -0.001
 autoplay = true
 
 [node name="WindSoundTimer" type="Timer" parent="."]
+
+[node name="Chest" parent="." instance=ExtResource("13_jhx03")]
+position = Vector2(201, 124)
+
+[node name="Chest2" parent="." instance=ExtResource("13_jhx03")]
+position = Vector2(280, 136)
 
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
 [connection signal="body_entered" from="CliffsideScene" to="." method="_on_cliffside_scene_body_entered"]

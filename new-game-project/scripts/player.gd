@@ -11,6 +11,7 @@ var sound_playing = false
 var sword_sound = false
 var attack_in_progress = false
 @export var inv: Inv
+@export var item:InvItem
 
 const SPEED = 100
 var current_dir = 'down'
@@ -188,3 +189,6 @@ func _on_foot_steps_finished() -> void:
 
 func _on_audio_stream_player_2d_finished() -> void:
 	sword_sound = false
+
+func collect(item):
+	inv.insert(item)

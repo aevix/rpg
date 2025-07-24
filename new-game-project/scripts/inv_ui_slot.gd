@@ -1,19 +1,16 @@
 extends Panel
 
 @onready var item_visual: Sprite2D = $CenterContainer/Panel/ItemDisplay
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var amount_text: Label = $CenterContainer/Panel/ItemCount
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-func update(item: InvItem):
-	if !item:
+func update(slot: InvSlot):
+	if not slot.item:
 		item_visual.visible = false
+		amount_text.visible = false
 	else:
 		item_visual.visible = true
-		item_visual.texture = item.texture
+		item_visual.texture = slot.item.texture
+		if slot.amount > 1:
+			amount_text.visible = true
+		amount_text.text = str(slot.amount)
