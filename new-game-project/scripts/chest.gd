@@ -8,7 +8,7 @@ var player = null
 
 @export var chest_item: InvItem
 
-var item = preload("res://scenes/apple.tscn")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,7 +34,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method('player'):
-		print("character entered")
 		in_range = true
 		player = body
 
@@ -45,6 +44,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		player = null
 
 func drop_item():
+	var item = load("res://scenes/{item}.tscn".format({"item": chest_item.name}))
 	var item_instance = item.instantiate()
 	item_instance.global_position = $WhereItemWillFall.global_position
 	get_parent().add_child(item_instance)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6lbyn0jfmx6m" path="res://scripts/chest.gd" id="1_sy5e1"]
 [ext_resource type="Texture2D" uid="uid://2upcpx235g03" path="res://art/sprites/objects/chest_01.png" id="2_gqd3d"]
-[ext_resource type="Resource" uid="uid://cvspt74cfn5o1" path="res://inventory/apple.tres" id="2_yue2o"]
+[ext_resource type="Resource" uid="uid://bo154x4fry6e1" path="res://inventory/key.tres" id="2_yue2o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bxuio"]
 atlas = ExtResource("2_gqd3d")
