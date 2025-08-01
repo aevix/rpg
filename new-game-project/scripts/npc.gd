@@ -19,7 +19,8 @@ func _process(delta: float) -> void:
 
 
 func _on_player_range_body_entered(body: Node2D) -> void:
-	char_in_range = true
+	if body.has_method('player'):
+		char_in_range = true
 
 
 
@@ -27,4 +28,5 @@ func _on_player_range_body_entered(body: Node2D) -> void:
 func _on_player_range_body_exited(body: Node2D) -> void:
 	if dialog:
 		dialog.queue_free()
-	char_in_range = false
+	if body.has_method('player'):
+		char_in_range = false

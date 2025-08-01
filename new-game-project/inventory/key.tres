@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://bo154x4fry6e1"]
+
+[ext_resource type="Script" uid="uid://cy5604k2w63uy" path="res://scripts/inventory_item.gd" id="1_x0q7n"]
+[ext_resource type="Texture2D" uid="uid://b0p3pkeq58rb" path="res://art/sprites/inventory/key.png" id="2_x0q7n"]
+
+[resource]
+resource_name = "key"
+script = ExtResource("1_x0q7n")
+name = "key"
+texture = ExtResource("2_x0q7n")

@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3 uid="uid://bxi3ch6jdtsa"]
+
+[ext_resource type="Script" uid="uid://b6lbyn0jfmx6m" path="res://scripts/chest.gd" id="1_sy5e1"]
+[ext_resource type="Texture2D" uid="uid://2upcpx235g03" path="res://art/sprites/objects/chest_01.png" id="2_gqd3d"]
+[ext_resource type="Resource" uid="uid://bo154x4fry6e1" path="res://inventory/key.tres" id="2_yue2o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxuio"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbysf"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbloy"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8eak"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvrlc"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c52n"]
+atlas = ExtResource("2_gqd3d")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_osunn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxuio")
+}],
+"loop": true,
+"name": &"Closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbysf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbloy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8eak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvrlc")
+}],
+"loop": false,
+"name": &"Open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1c52n")
+}],
+"loop": true,
+"name": &"Opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe3n2"]
+size = Vector2(24, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy5e1"]
+size = Vector2(16, 9)
+
+[node name="Chest" type="Node2D"]
+script = ExtResource("1_sy5e1")
+chest_item = ExtResource("2_yue2o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_osunn")
+animation = &"Open"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_oe3n2")
+
+[node name="WhereItemWillFall" type="Marker2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_sy5e1")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
