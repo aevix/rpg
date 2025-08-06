@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b00knqaqktp27" path="res://scripts/show_menu.gd" id="2_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://bge0cp0g61xgy" path="res://art/sprites/tilesets/plains.png" id="2_71j4m"]
 [ext_resource type="PackedScene" uid="uid://bve4d3wqrmx6d" path="res://scenes/item_menu.tscn" id="3_e3hyu"]
-[ext_resource type="FontFile" uid="uid://cpnyu0c45v7vu" path="res://art/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="3_q5onr"]
+[ext_resource type="FontFile" uid="uid://bf1s6oeaymem7" path="res://art/fonts/dedicool/Dedicool.ttf" id="3_o8fc1"]
 [ext_resource type="Texture2D" uid="uid://nensxd6f4fma" path="res://art/sprites/tilesets/grass.png" id="3_qfnet"]
 [ext_resource type="PackedScene" uid="uid://bnpjit8ap8w22" path="res://scenes/NPC.tscn" id="4_4mrxx"]
 [ext_resource type="Texture2D" uid="uid://c0ij2yqm08h7m" path="res://art/sprites/objects/objects.png" id="4_i7141"]
@@ -475,15 +475,16 @@ script = ExtResource("2_7r4gi")
 [node name="Button" type="Button" parent="CanvasLayer"]
 offset_right = 8.0
 offset_bottom = 8.0
-theme_override_fonts/font = ExtResource("3_q5onr")
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_o8fc1")
 text = "Menu"
 
 [node name="InvUi" parent="CanvasLayer" instance=ExtResource("3_e3hyu")]
-offset_left = 523.0
-offset_top = 19.0
-offset_right = -543.0
-offset_bottom = -566.0
-scale = Vector2(7.14986, 7.14986)
+offset_left = 187.0
+offset_top = 16.0
+offset_right = 113.0
+offset_bottom = -65.0
 
 [node name="Menu" parent="." instance=ExtResource("8_4mrxx")]
 visible = false
@@ -538,6 +539,16 @@ position = Vector2(201, 124)
 
 [node name="Chest2" parent="." instance=ExtResource("13_jhx03")]
 position = Vector2(276, 146)
+script = SubResource("GDScript_o8fc1")
+chest_item = ExtResource("14_o8fc1")
+
+[node name="Chest3" parent="." instance=ExtResource("13_jhx03")]
+position = Vector2(361, 334)
+script = SubResource("GDScript_o8fc1")
+chest_item = ExtResource("14_o8fc1")
+
+[node name="Chest4" parent="." instance=ExtResource("13_jhx03")]
+position = Vector2(343, 295)
 script = SubResource("GDScript_o8fc1")
 chest_item = ExtResource("14_o8fc1")
 

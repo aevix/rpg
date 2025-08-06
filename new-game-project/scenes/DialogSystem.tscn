@@ -1,11 +1,12 @@
 [gd_scene load_steps=8 format=3 uid="uid://blygt5wywhdy5"]
 
 [ext_resource type="Script" uid="uid://cwjemh1x340tx" path="res://scripts/dialog_script.gd" id="1_jbrhi"]
-[ext_resource type="FontFile" uid="uid://cpnyu0c45v7vu" path="res://art/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf" id="2_78wru"]
+[ext_resource type="FontFile" uid="uid://bf1s6oeaymem7" path="res://art/fonts/dedicool/Dedicool.ttf" id="2_78wru"]
 [ext_resource type="Texture2D" uid="uid://ckungcp1n68uk" path="res://art/icon.svg" id="2_th4p3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oxu2u"]
-font_size = 15
+font = ExtResource("2_78wru")
+font_size = 8
 font_color = Color(1, 0.656514, 0.995782, 1)
 
 [sub_resource type="Theme" id="Theme_jbrhi"]
@@ -19,48 +20,47 @@ bg_color = Color(1, 0.279365, 0.575297, 1)
 layout_mode = 3
 anchors_preset = 0
 offset_left = 3.0
-offset_top = 410.0
-offset_right = 291.0
-offset_bottom = 468.0
-scale = Vector2(3.97615, 3.97615)
+offset_top = 226.0
+offset_right = 318.0
+offset_bottom = 286.0
 script = ExtResource("1_jbrhi")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
 offset_left = 3.0
-offset_top = 410.0
-offset_right = 291.0
-offset_bottom = 468.0
-scale = Vector2(3.97615, 3.97615)
+offset_top = 226.0
+offset_right = 318.0
+offset_bottom = 286.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel"]
 layout_mode = 0
-offset_left = 45.27
-offset_top = 12.8265
-offset_right = 504.27
-offset_bottom = 109.826
-scale = Vector2(0.527432, 0.527432)
+offset_left = 62.0
+offset_top = 14.0
+offset_right = 312.0
+offset_bottom = 59.0
 theme_override_fonts/normal_font = ExtResource("2_78wru")
-theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/normal_font_size = 8
+text = "this is a test text until we figure out what to put in here"
 fit_content = true
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel"]
 layout_mode = 0
-offset_left = 4.0
-offset_right = 76.0
-offset_bottom = 23.0
-scale = Vector2(0.559953, 0.559953)
+offset_left = 55.0
+offset_top = 4.0
+offset_right = 105.0
+offset_bottom = 20.0
 theme_override_fonts/font = ExtResource("2_78wru")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 1
+text = "testing :"
 label_settings = SubResource("LabelSettings_oxu2u")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel"]
 layout_mode = 0
-offset_left = 0.2515
-offset_top = 11.8205
-offset_right = 40.2515
-offset_bottom = 51.8205
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 53.0
+offset_bottom = 57.0
 texture = ExtResource("2_th4p3")
 expand_mode = 2
 
@@ -70,21 +70,21 @@ expand_mode = 2
 visible = false
 
 [node name="option1" type="Button" parent="CanvasLayer/Panel/options/CanvasLayer"]
-offset_left = 506.0
-offset_top = 596.0
-offset_right = 623.0
-offset_bottom = 627.0
+offset_left = 134.0
+offset_top = 265.0
+offset_right = 217.0
+offset_bottom = 281.0
 theme_override_fonts/font = ExtResource("2_78wru")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 8
 text = "Yes I will help!"
 
 [node name="option2" type="Button" parent="CanvasLayer/Panel/options/CanvasLayer"]
-offset_left = 651.0
-offset_top = 597.0
-offset_right = 691.0
-offset_bottom = 628.0
+offset_left = 285.0
+offset_top = 266.0
+offset_right = 310.0
+offset_bottom = 282.0
 theme_override_fonts/font = ExtResource("2_78wru")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 8
 text = "Nah"
 
 [node name="OptionTimer" type="Timer" parent="CanvasLayer/Panel/options/CanvasLayer"]
@@ -92,11 +92,10 @@ unique_name_in_owner = true
 
 [node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Panel/options/CanvasLayer"]
 unique_name_in_owner = true
-offset_left = 264.0
-offset_top = 592.0
-offset_right = 268.0
-offset_bottom = 619.0
-scale = Vector2(53.2686, 1.27387)
+offset_left = 68.0
+offset_top = 270.0
+offset_right = 121.0
+offset_bottom = 280.0
 theme = SubResource("Theme_jbrhi")
 theme_override_styles/background = SubResource("StyleBoxFlat_th4p3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_78wru")

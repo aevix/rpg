@@ -454,7 +454,7 @@ wait_time = 0.5
 wait_time = 0.5
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
+zoom = Vector2(2, 2)
 limit_left = 0
 limit_top = 1
 limit_right = 1469
