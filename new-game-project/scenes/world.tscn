@@ -474,7 +474,7 @@ scale = Vector2(6, 6)
 transform = Transform2D(6, 0, 0, 6, 0, 0)
 script = ExtResource("2_7r4gi")
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=1850597456]
+[node name="menu" type="Button" parent="CanvasLayer" unique_id=1850597456]
 offset_right = 8.0
 offset_bottom = 8.0
 scale = Vector2(0.5, 0.5)
@@ -554,7 +554,7 @@ position = Vector2(343, 295)
 script = SubResource("GDScript_o8fc1")
 chest_item = ExtResource("14_o8fc1")
 
-[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/menu" to="CanvasLayer" method="_on_button_pressed"]
 [connection signal="body_entered" from="CliffsideScene" to="." method="_on_cliffside_scene_body_entered"]
 [connection signal="body_exited" from="CliffsideScene" to="." method="_on_cliffside_scene_body_exited"]
 [connection signal="finished" from="WindSound" to="." method="_on_wind_sound_finished"]

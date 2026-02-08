@@ -1,26 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://but7riby784hw"]
+[gd_scene format=3 uid="uid://but7riby784hw"]
 
 [ext_resource type="Script" uid="uid://bpbn8bf320wg1" path="res://scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="FontFile" uid="uid://bf1s6oeaymem7" path="res://art/fonts/dedicool/Dedicool.ttf" id="2_vjb58"]
 
-[node name="Menu" type="CanvasLayer"]
+[node name="Menu" type="CanvasLayer" unique_id=1684218014]
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 0, 0)
 script = ExtResource("1_yqeox")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=112615626]
 anchors_preset = -1
-anchor_left = 0.625
-anchor_top = 0.608
-anchor_right = 0.625
-anchor_bottom = 0.608
-offset_left = -140.0
-offset_top = -120.104
-offset_right = 60.0
-offset_bottom = 54.896
-grow_horizontal = 2
-grow_vertical = 2
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 200.0
 pivot_offset = Vector2(100, 83)
 
-[node name="Settings" type="Button" parent="Panel"]
+[node name="Settings" type="Button" parent="Panel" unique_id=870800304]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -34,7 +29,7 @@ pivot_offset = Vector2(50, 12.5)
 theme_override_fonts/font = ExtResource("2_vjb58")
 text = "Settings"
 
-[node name="Save" type="Button" parent="Panel"]
+[node name="Save" type="Button" parent="Panel" unique_id=1812072915]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -48,7 +43,7 @@ pivot_offset = Vector2(50, 12.5)
 theme_override_fonts/font = ExtResource("2_vjb58")
 text = "Save"
 
-[node name="Restart Mission" type="Button" parent="Panel"]
+[node name="Restart Mission" type="Button" parent="Panel" unique_id=1419155761]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -65,7 +60,7 @@ pivot_offset = Vector2(64, 12.5)
 theme_override_fonts/font = ExtResource("2_vjb58")
 text = "Restart Mission"
 
-[node name="Quit" type="Button" parent="Panel"]
+[node name="Quit" type="Button" parent="Panel" unique_id=1369705545]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
