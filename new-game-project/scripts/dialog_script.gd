@@ -11,9 +11,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if timer_started and $CanvasLayer/Panel/options/CanvasLayer.visible:
+	if timer_started and $CanvasLayer/Panel/player_choice.visible:
 		%ProgressBar.value = snapped(%OptionTimer.time_left,0.01) * 10
-	if Input.is_action_just_pressed("interact") and not $CanvasLayer/Panel/options/CanvasLayer.visible:
+	if Input.is_action_just_pressed("interact") and not $CanvasLayer/Panel/player_choice.visible:
 		process_dialog()
 			
 func parse_json(text):
@@ -42,10 +42,10 @@ func process_dialog():
 	else:
 		self.queue_free()
 	if dialog_json["Options"]:
-		$CanvasLayer/Panel/options/CanvasLayer.visible = true
+		$CanvasLayer/Panel/player_choice.visible = true
 	else:
-		$CanvasLayer/Panel/options/CanvasLayer.visible = false
-	if $CanvasLayer/Panel/options/CanvasLayer.visible:
+		$CanvasLayer/Panel/player_choice.visible = false
+	if $CanvasLayer/Panel/player_choice.visible:
 		%ProgressBar.max_value = option_timer * 10
 		%OptionTimer.wait_time = option_timer
 		%OptionTimer.start()
@@ -55,19 +55,19 @@ func process_dialog():
 
 func _on_option_1_button_down() -> void:
 	choice = 0
-	$CanvasLayer/Panel/options/CanvasLayer.visible = false
+	$CanvasLayer/Panel/player_choice.visible = false
 	process_dialog()
 
 
 func _on_option_2_button_down() -> void:
 	choice = 1
-	$CanvasLayer/Panel/options/CanvasLayer.visible = false
+	$CanvasLayer/Panel/player_choice.visible = false
 	process_dialog()
 
 
 func _on_option_timer_timeout() -> void:
 	%OptionTimer.stop()
 	choice = 1
-	$CanvasLayer/Panel/options/CanvasLayer.visible = false
+	$CanvasLayer/Panel/player_choice.visible = false
 	timer_started = false
 	process_dialog()
